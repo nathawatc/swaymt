@@ -228,12 +228,12 @@ const Backend = struct {
 
     fn cached(self: *Backend) ?u8 {
         const fd = openAt(linux.AT.FDCWD, cache_dir, .{ .DIRECTORY = true, .CLOEXEC = true, .NOFOLLOW = true }, 0) catch |err| {
-            if (err != error.FileNotFound) self.cacheWarning();
+            if (err != error.FileNotFound) self.warn("brightstay: cache unavailable; scanning I2C buses\n");
             return null;
         };
         defer _ = linux.close(fd);
         return readCacheAt(fd) catch {
-            self.cacheWarning();
+            self.warn("brightstay: cache unavailable; scanning I2C buses\n");
             return null;
         };
     }
@@ -279,10 +279,14 @@ const Backend = struct {
         try writeCacheAt(fd, bus, cache_name);
     }
 
-    fn cacheWarning(_: *Backend) void {
+    fn cacheWarning(self: *Backend) void {
+        self.warn("brightstay: cache unavailable; hardware result preserved\n");
+    }
+
+    fn warn(_: *Backend, message: []const u8) void {
         // Keep signal setup off the successful cached-bus path.
         if (!ignoreSigpipe()) return;
-        writeAll(2, "brightstay: cache unavailable; hardware result preserved\n") catch {};
+        writeAll(2, message) catch {};
     }
 };
 
