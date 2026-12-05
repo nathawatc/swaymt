@@ -3,11 +3,11 @@
 
 pkgbase=swaymt
 pkgname=(swaymt l22i-swaymt)
-pkgver=1.0.1
+pkgver=1.0.2
 pkgrel=1
 pkgdesc="Sway monitor toggle utility"
 arch=('x86_64')
-url="https://codeberg.org/nathawat/swaymt"
+url="https://github.com/nathawatc/swaymt"
 license=('GPL-3.0-or-later')
 depends=('sway')
 makedepends=('zig>=0.17.0' 'zig<0.18')
@@ -16,22 +16,22 @@ optdepends=('noctalia-shell: optional monitor picker')
 _tag=v${pkgver}
 
 source=("${pkgbase}-${pkgver}.tar.gz::${url}/archive/refs/tags/${_tag}.tar.gz")
-b2sums=('cd4f22c832c749dc4502f17070015733ae1a784e1276e2592d7d57b0fe7e5b9c2a3470c5f66c63c70989b50c70292a50cf85425030ef1377104f074b102a379a')
+b2sums=('bc120371dd67b9426618195df40482c64b7bf37c35ba8a31675b905c5e29bc354b43f3f1693b08e1dece6244b7831cb8851c2c772454e165f8b166e5e449d4ec')
 
 build() {
-	cd "$srcdir/$pkgbase"
+	cd "$srcdir/$pkgbase-$pkgver"
 	zig build -Doptimize=ReleaseFast -Dbrightstay=false --prefix "$srcdir/plain"
 	zig build -Doptimize=ReleaseFast -Dbrightstay=true --prefix "$srcdir/l22i"
 }
 
 check() {
-	cd "$srcdir/$pkgbase"
+	cd "$srcdir/$pkgbase-$pkgver"
 	zig build test -Doptimize=ReleaseFast -Dbrightstay=false
 	zig build test -Doptimize=ReleaseFast -Dbrightstay=true
 }
 
 package_swaymt() {
-	cd "$srcdir/$pkgbase"
+	cd "$srcdir/$pkgbase-$pkgver"
 	install -Dm755 "$srcdir/plain/bin/swaymt" "$pkgdir/usr/bin/swaymt"
 	install -Dm644 README.md "$pkgdir/usr/share/doc/swaymt/README.md"
 }
@@ -43,7 +43,7 @@ package_l22i-swaymt() {
 	conflicts=('swaymt')
 	install+='l22i-swaymt.install'
 
-	cd "$srcdir/$pkgbase"
+	cd "$srcdir/$pkgbase-$pkgver"
 	install -Dm755 "$srcdir/l22i/bin/swaymt" "$pkgdir/usr/bin/swaymt"
 	install -Dm644 README.md "$pkgdir/usr/share/doc/l22i-swaymt/README.md"
 	install -Dm644 assets/modules-load.d/swaymt.conf "$pkgdir/usr/lib/modules-load.d/swaymt.conf"

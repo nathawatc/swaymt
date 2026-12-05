@@ -1,16 +1,16 @@
 pkgbase = swaymt
 	pkgdesc = Sway monitor toggle utility
-	pkgver = 1.0.1
+	pkgver = 1.0.2
 	pkgrel = 1
-	url = https://codeberg.org/nathawat/swaymt
+	url = https://github.com/nathawatc/swaymt
 	arch = x86_64
 	license = GPL-3.0-or-later
 	makedepends = zig>=0.17.0
 	makedepends = zig<0.18
 	depends = sway
 	optdepends = noctalia-shell: optional monitor picker
-	source = swaymt-1.0.1.tar.gz::https://codeberg.org/nathawat/swaymt/archive/refs/tags/v1.0.1.tar.gz
-	b2sums = cd4f22c832c749dc4502f17070015733ae1a784e1276e2592d7d57b0fe7e5b9c2a3470c5f66c63c70989b50c70292a50cf85425030ef1377104f074b102a379a
+	source = swaymt-1.0.2.tar.gz::https://github.com/nathawatc/swaymt/archive/refs/tags/v1.0.2.tar.gz
+	b2sums = bc120371dd67b9426618195df40482c64b7bf37c35ba8a31675b905c5e29bc354b43f3f1693b08e1dece6244b7831cb8851c2c772454e165f8b166e5e449d4ec
 
 pkgname = swaymt
 
@@ -19,5 +19,5 @@ pkgname = l22i-swaymt
 	install = l22i-swaymt.install
 	depends = sway
 	depends = systemd
-	provides = swaymt=1.0.1
+	provides = swaymt=1.0.2
 	conflicts = swaymt
