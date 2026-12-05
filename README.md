@@ -16,7 +16,11 @@ zig build -Doptimize=ReleaseFast
 ```
 
 The executable is `zig-out/bin/swaymt`. For a debug build, use `zig build`.
-BrightStay support is not included by default.
+BrightStay support is excluded by default; enable it with `-Dbrightstay=true`:
+
+```sh
+zig build -Doptimize=ReleaseFast -Dbrightstay=true
+```
 
 ## Usage
 
@@ -70,6 +74,12 @@ The `l22i-swaymt` package provides:
 - Automatic loading of `i2c-dev` on boot.
 - A group-writable cache directory at `/var/cache/brightstay/`.
 - Optional services for login and resume; neither is enabled automatically.
+
+Add your user to the `i2c` group and log out and back in for non-root access:
+
+```sh
+sudo usermod -aG i2c <username>
+```
 
 To apply the workaround automatically:
 

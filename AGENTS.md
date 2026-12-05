@@ -17,9 +17,6 @@ Do not introduce shell scripts, child processes, `swaymsg`, `noctalia dmenu`
 invocations, fallback launchers, or general-purpose IPC/DDC frameworks into the
 runtime. PKGBUILD is build-time packaging, not part of the runtime.
 
-The supplied `hyprmt/` tree is a behavioral reference, not a build dependency.
-Do not change or package it as part of swaymt.
-
 ## Startup and Build Constraints
 
 Use borrowed arguments/environment and bounded stack buffers. The entry point
@@ -108,17 +105,16 @@ of the preset is not read back.
 
 ## Arch Packaging and System Assets
 
-`archlinux/PKGBUILD` is a local split-package recipe, with `pkgbase=swaymt`:
+`archlinux/PKGBUILD` is a split-package recipe, with `pkgbase=swaymt`:
 
 - `swaymt`: default binary, no BrightStay system assets.
 - `l22i-swaymt`: BrightStay-enabled binary; provides `swaymt` at the package version
   and conflicts with the default package because both install `/usr/bin/swaymt`.
 
-Build a local snapshot as documented in README.md. Its checksum is intentionally
-`SKIP` because the snapshot is mutable local input; this is not suitable as release
-artifact verification. Before publishing a release recipe, use an immutable source
-and a real checksum. Use baseline CPU features, separate output prefixes, and test
-both feature configurations. Sway is required; Noctalia is optional for the picker.
+The recipe fetches the tagged release tarball verified with `b2sums` and tracks
+metadata in `archlinux/.SRCINFO`. Build with native CPU optimization
+(`-Doptimize=ReleaseFast`), separate output prefixes, and test both feature
+configurations. Sway is required; Noctalia is optional for the picker.
 
 Only the L22i variant installs these assets:
 
